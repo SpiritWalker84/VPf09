@@ -1,0 +1,13 @@
+# Запуск: docker compose up -d --build (переменные — из .env рядом с файлом)
+services:
+  bot:
+    build: .
+    container_name: vpf09-telegram-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      # При необходимости переопределите путь к ролям внутри контейнера
+      PROMPTS_PATH: prompts.json
+    volumes:
+      - ./logs:/app/logs
